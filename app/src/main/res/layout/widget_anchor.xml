@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/widget_bg"
+    android:padding="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="28dp"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/widget_title" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="match_parent"
+            android:gravity="center_vertical" android:text="✦  anchor."
+            android:textColor="#F0FFF6" android:textSize="17sp"
+            android:fontFamily="sans-serif-medium" android:contentDescription="Open Anchor"/>
+        <TextView android:id="@+id/widget_count" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:paddingLeft="9dp" android:paddingRight="9dp"
+            android:paddingTop="4dp" android:paddingBottom="4dp"
+            android:background="@drawable/widget_outline_bg" android:textColor="#A7F1C2"
+            android:fontFamily="sans-serif-medium" android:textSize="10sp" android:text="3 LEFT"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="22dp"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/widget_progress" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="0 / 0 COMPLETED" android:textSize="10sp" android:letterSpacing="0.07"
+            android:textColor="#95ABA8"/>
+        <TextView android:id="@+id/widget_focus_status" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="0 SEEDS EARNED" android:textSize="10sp"
+            android:textColor="#B3F2CC"/>
+        <Chronometer android:id="@+id/widget_timer" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginStart="7dp"
+            android:textColor="#B3F2CC" android:textSize="11sp"
+            android:fontFamily="sans-serif-medium" android:visibility="gone"/>
+    </LinearLayout>
+    <ProgressBar android:id="@+id/widget_progress_bar" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="4dp" android:max="100"
+        android:progress="0" android:progressTint="#9BEFBC"
+        android:progressBackgroundTint="#31444A" android:indeterminate="false"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="25dp"
+        android:layout_marginTop="5dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/widget_section" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="UP NEXT" android:letterSpacing="0.09"
+            android:textColor="#BED3CA" android:textSize="10sp" android:fontFamily="sans-serif-medium"/>
+        <TextView android:id="@+id/widget_focus_open" android:layout_width="wrap_content" android:layout_height="match_parent"
+            android:gravity="center_vertical" android:text="FOCUS  ↗" android:textSize="10sp"
+            android:textColor="#B3F2CC"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/row1" android:layout_width="match_parent"
+        android:layout_height="42dp" android:layout_marginTop="5dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="7dp" android:paddingEnd="9dp"
+        android:background="@drawable/widget_row_bg">
+        <TextView android:id="@+id/check1" android:layout_width="38dp" android:layout_height="38dp"
+            android:background="@drawable/widget_check_bg" android:gravity="center"
+            android:text="○" android:textSize="24sp" android:textColor="#A5EAC3"
+            android:contentDescription="Complete task"/>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:layout_marginStart="7dp" android:orientation="vertical">
+            <TextView android:id="@+id/task_title1" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:maxLines="1"
+                android:ellipsize="end" android:text="Your next task"
+                android:textColor="#F0F9F3" android:textSize="13sp"
+                android:fontFamily="sans-serif-medium"/>
+            <TextView android:id="@+id/task_meta1" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:maxLines="1"
+                android:ellipsize="end" android:text="TODAY · HIGH"
+                android:textColor="#96ABA7" android:textSize="10sp"/>
+        </LinearLayout>
+        <TextView android:layout_width="16dp" android:layout_height="match_parent"
+            android:gravity="center" android:text="›" android:textColor="#789C93" android:textSize="19sp"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/row2" android:layout_width="match_parent"
+        android:layout_height="42dp" android:layout_marginTop="5dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="7dp" android:paddingEnd="9dp"
+        android:background="@drawable/widget_row_bg">
+        <TextView android:id="@+id/check2" android:layout_width="38dp" android:layout_height="38dp"
+            android:background="@drawable/widget_check_bg" android:gravity="center"
+            android:text="○" android:textSize="24sp" android:textColor="#A5EAC3"
+            android:contentDescription="Complete task"/>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:layout_marginStart="7dp" android:orientation="vertical">
+            <TextView android:id="@+id/task_title2" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:maxLines="1"
+                android:ellipsize="end" android:text="Your next task"
+                android:textColor="#F0F9F3" android:textSize="13sp"
+                android:fontFamily="sans-serif-medium"/>
+            <TextView android:id="@+id/task_meta2" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:maxLines="1"
+                android:ellipsize="end" android:text="TODAY · HIGH"
+                android:textColor="#96ABA7" android:textSize="10sp"/>
+        </LinearLayout>
+        <TextView android:layout_width="16dp" android:layout_height="match_parent"
+            android:gravity="center" android:text="›" android:textColor="#789C93" android:textSize="19sp"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/row3" android:layout_width="match_parent"
+        android:layout_height="42dp" android:layout_marginTop="5dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="7dp" android:paddingEnd="9dp"
+        android:background="@drawable/widget_row_bg">
+        <TextView android:id="@+id/check3" android:layout_width="38dp" android:layout_height="38dp"
+            android:background="@drawable/widget_check_bg" android:gravity="center"
+            android:text="○" android:textSize="24sp" android:textColor="#A5EAC3"
+            android:contentDescription="Complete task"/>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:layout_marginStart="7dp" android:orientation="vertical">
+            <TextView android:id="@+id/task_title3" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:maxLines="1"
+                android:ellipsize="end" android:text="Your next task"
+                android:textColor="#F0F9F3" android:textSize="13sp"
+                android:fontFamily="sans-serif-medium"/>
+            <TextView android:id="@+id/task_meta3" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:maxLines="1"
+                android:ellipsize="end" android:text="TODAY · HIGH"
+                android:textColor="#96ABA7" android:textSize="10sp"/>
+        </LinearLayout>
+        <TextView android:layout_width="16dp" android:layout_height="match_parent"
+            android:gravity="center" android:text="›" android:textColor="#789C93" android:textSize="19sp"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/row4" android:layout_width="match_parent"
+        android:layout_height="42dp" android:layout_marginTop="5dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="7dp" android:paddingEnd="9dp"
+        android:background="@drawable/widget_row_bg">
+        <TextView android:id="@+id/check4" android:layout_width="38dp" android:layout_height="38dp"
+            android:background="@drawable/widget_check_bg" android:gravity="center"
+            android:text="○" android:textSize="24sp" android:textColor="#A5EAC3"
+            android:contentDescription="Complete task"/>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:layout_marginStart="7dp" android:orientation="vertical">
+            <TextView android:id="@+id/task_title4" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:maxLines="1"
+                android:ellipsize="end" android:text="Your next task"
+                android:textColor="#F0F9F3" android:textSize="13sp"
+                android:fontFamily="sans-serif-medium"/>
+            <TextView android:id="@+id/task_meta4" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:maxLines="1"
+                android:ellipsize="end" android:text="TODAY · HIGH"
+                android:textColor="#96ABA7" android:textSize="10sp"/>
+        </LinearLayout>
+        <TextView android:layout_width="16dp" android:layout_height="match_parent"
+            android:gravity="center" android:text="›" android:textColor="#789C93" android:textSize="19sp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/widget_empty" android:layout_width="match_parent"
+        android:layout_height="54dp" android:layout_marginTop="4dp" android:gravity="center"
+        android:text="✓  You're all caught up" android:textSize="13sp"
+        android:textColor="#C4F2D4" android:visibility="gone"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="42dp"
+        android:layout_marginTop="9dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/widget_add" android:layout_width="42dp" android:layout_height="42dp"
+            android:background="@drawable/widget_outline_bg" android:gravity="center"
+            android:text="+" android:textSize="24sp" android:textColor="#D5FFE3"
+            android:contentDescription="Quick add task"/>
+        <TextView android:id="@+id/widget_open" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_marginStart="8dp" android:layout_height="42dp"
+            android:background="@drawable/widget_outline_bg" android:gravity="center"
+            android:text="ALL TASKS  ↗" android:textSize="11sp" android:fontFamily="sans-serif-medium"
+            android:textColor="#E8F8EE" android:contentDescription="Open task list"/>
+        <TextView android:id="@+id/widget_focus" android:layout_width="115dp"
+            android:layout_height="42dp" android:layout_marginStart="8dp"
+            android:background="@drawable/widget_focus_bg" android:gravity="center"
+            android:text="▶  Start 25m" android:fontFamily="sans-serif-medium"
+            android:textColor="#102219" android:textSize="12sp"/>
+    </LinearLayout>
+</LinearLayout>

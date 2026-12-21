@@ -1,0 +1,42 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.vscode/
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.secret
+*.log
+*.class
+.DS_Store
+
+# Private release output and server secrets
+dist/
+.env
+.env.*
+!*.env.example
+node_modules/
+*.keystore
+*.jks
+payment-backend/.service-account*.json
+
+# Commercial configuration and secrets
+commerce.local.ps1
+backend/node_modules/
+backend/.env*
+*.pem
+*.p12
+*.jks
+*.keystore
+*service-account*.json
+build-logs/
+*.apk
+*.aab
+
+# Your own Firebase/backend values (see app/vocabulary-public.properties.example)
+app/vocabulary-public.properties

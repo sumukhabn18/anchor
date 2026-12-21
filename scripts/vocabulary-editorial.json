@@ -1,0 +1,22 @@
+{
+  "license": "CC BY-SA 4.0",
+  "credits": "Anchor vocabulary editors; original explanatory wording based on the cited usage evidence.",
+  "senses": [
+    {
+      "word": "stop the cap",
+      "pos": "phrase",
+      "meaning": "A way to tell someone to stop lying or exaggerating.",
+      "example": "You met the whole team? Stop the cap.",
+      "label": "informal, slang",
+      "evidence": "https://en.wiktionary.org/wiki/cap#English"
+    },
+    {
+      "word": "let him cook",
+      "pos": "phrase",
+      "meaning": "Give him time to carry out his idea before judging or interrupting him.",
+      "example": "The design looks odd, but let him cook.",
+      "label": "internet slang",
+      "evidence": "https://en.wikipedia.org/w/index.php?oldid=1389970809#cook_(verb)"
+    }
+  ]
+}

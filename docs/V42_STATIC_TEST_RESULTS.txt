@@ -1,0 +1,140 @@
+==== tools/verify_anchor_v32.py
+PASS v32 version and stable app ID
+PASS longer 10-second Focus warning
+PASS Focus warning survives on launcher
+PASS home warning removed on other apps
+PASS Mindful Pause opt-in
+PASS Mindful delay 15/20/30
+PASS separate Mindful selected packages
+PASS full hourglass animation
+PASS outside-focus service monitoring
+PASS no Accessibility service
+PASS protected payment apps
+PASS Pomodoro uses Focus timer
+PASS Pomodoro can customize times
+PASS Pomodoro break has no credits
+PASS Sound Studio six sound channels
+PASS Background sound service
+PASS Sound Studio has mixing sliders
+PASS Focus links both new studios
+PASS Existing alarm and world remain
+PASS No new app PIN
+PASS 20 v32 contracts + Android XML syntax
+==== tools/verify_world_assets.py
+PASS sakura: 13 increasing geometry states, 8 decoration gates, unique final geometry
+PASS sol: 13 increasing geometry states, 8 decoration gates, unique final geometry
+PASS jade: 13 increasing geometry states, 8 decoration gates, unique final geometry
+PASS chola: 13 increasing geometry states, 8 decoration gates, unique final geometry
+PASS emerald: 13 increasing geometry states, 8 decoration gates, unique final geometry
+PASS lotus: 13 increasing geometry states, 8 decoration gates, unique final geometry
+PASS arcane: 13 increasing geometry states, 8 decoration gates, unique final geometry
+PASS moonlit: 13 increasing geometry states, 8 decoration gates, unique final geometry
+PASS celestial: 13 increasing geometry states, 8 decoration gates, unique final geometry
+PASS skyglass: 13 increasing geometry states, 8 decoration gates, unique final geometry
+PASS bazaar: 13 increasing geometry states, 8 decoration gates, unique final geometry
+PASS infinity: 13 increasing geometry states, 8 decoration gates, unique final geometry
+PASS aether: 13 increasing geometry states, 8 decoration gates, unique final geometry
+==== tools/verify_anchor_v35.py
+PASS v35 and preserved identity
+PASS future realm cannot spend
+PASS locked realm cannot edit decorations
+PASS purchased district display only
+PASS settings stored
+PASS journal uses remaining earned credit
+PASS sleep timer retained on mix changes
+PASS sound focus denied stops playback
+PASS muted tracks released
+PASS sleep fade applied
+PASS stop preserves mix
+PASS live animation channels gated
+PASS wrapper present
+PASS sakura new stage-gated animation targets {0: 3, 2: 1}
+==== tools/verify_anchor_v36.py
+PASS sakura: valid colors, mean linear luminance 0.208 / 0.139
+PASS sol: valid colors, mean linear luminance 0.312 / 0.209
+PASS jade: valid colors, mean linear luminance 0.271 / 0.182
+PASS chola: valid colors, mean linear luminance 0.267 / 0.177
+PASS emerald: valid colors, mean linear luminance 0.241 / 0.166
+PASS lotus: valid colors, mean linear luminance 0.380 / 0.254
+PASS arcane: valid colors, mean linear luminance 0.283 / 0.195
+PASS moonlit: valid colors, mean linear luminance 0.298 / 0.205
+PASS celestial: valid colors, mean linear luminance 0.357 / 0.250
+PASS skyglass: valid colors, mean linear luminance 0.362 / 0.260
+PASS bazaar: valid colors, mean linear luminance 0.328 / 0.219
+PASS infinity: valid colors, mean linear luminance 0.216 / 0.154
+PASS 895 primitives, 1,832,327 colored vertices; preserved PBR, default baked mode and settings source checks
+==== tools/verify_anchor_v37.py
+PASS spoiler barriers in list, settings, journal, activity and Filament; closer camera; safe baked renderer
+PASS sakura 3 new staged scenery mesh group(s)
+PASS 1 unique detail sets, 22,310 new shaded vertices; original v36 payload not compared
+==== tools/verify_anchor_v38.py
+PASS staged world validated: sakura
+PASS staged world validated: sol
+PASS staged world validated: jade
+PASS staged world validated: chola
+PASS staged world validated: emerald
+PASS staged world validated: lotus
+PASS staged world validated: arcane
+PASS staged world validated: moonlit
+PASS staged world validated: celestial
+PASS staged world validated: skyglass
+PASS staged world validated: bazaar
+PASS staged world validated: infinity
+PASS Aether Crown: 13 additive construction states, 9+ native motion channels, materials, baked colors, safe decoration gates
+PASS v38 Focus time display, 13th-world sequential unlock, compatible 12/13-entry saves, preserved signing identity
+==== tools/verify_anchor_v39.py
+PASS no expanded aggregate bucket reads
+PASS calendar boundaries and clipping
+PASS missing history reported
+PASS separate social durations
+PASS interactive chart
+PASS single dashboard tabs
+PASS fresh foreground visits
+PASS no timer bypass on paused focus
+PASS explicit elapsed-time continue check
+PASS select installed apps
+PASS guard status exposed
+PASS payment exemptions
+PASS no accessibility
+PASS correct package version
+PASS 14 v39 source contracts + XML syntax
+==== scripts/test-aurora-alarm-contract.py
+PASS  Full-screen alarm notification
+PASS  Alarm routed to challenge activity
+PASS  Ring identity retained for app relaunch
+PASS  App foreground resumes active challenge
+PASS  No app PIN; wake challenge retained
+PASS  Alarm notice has challenge action
+PASS  Alarm page has no bypass stop
+PASS  Alarm widget opens challenge
+PASS  Ringing screen no stop control
+PASS  Ringing screen cannot be backed out
+PASS  Unusable missions can fall back to math
+PASS  Audio safety timeout retained
+PASS  Main ambient motion continuously redraws
+PASS  Four home tiles use real-time kinetic effects
+PASS  Focus widget uses launcher-hosted motion
+PASS  Version code increments over previous realms update
+PASS  Application ID preserved
+PASS  Lockscreen activity configured
+PASS: 18 targeted static checks
+==== tools/verify_anchor_final.py
+PASS: Anchor navigation, four portals, dedicated Settings, timer placement
+PASS: alarm modes, challenge-only notification, lock-screen flags and safety timeout
+PASS: local 3D World, widgets, payment-aware Focus guard, resources and release configuration
+NOTE: Android SDK compilation and physical phone alarm behavior remain UNVERIFIED here.
+PASS Sakura unchanged
+PASS sol: independent 13 structural states, 5 motion channels, 8 optional decorations
+PASS jade: independent 13 structural states, 5 motion channels, 8 optional decorations
+PASS chola: independent 13 structural states, 5 motion channels, 8 optional decorations
+PASS emerald: independent 13 structural states, 5 motion channels, 8 optional decorations
+PASS lotus: independent 13 structural states, 5 motion channels, 8 optional decorations
+PASS arcane: independent 13 structural states, 5 motion channels, 8 optional decorations
+PASS moonlit: independent 13 structural states, 5 motion channels, 8 optional decorations
+PASS celestial: independent 13 structural states, 5 motion channels, 8 optional decorations
+PASS skyglass: independent 13 structural states, 5 motion channels, 8 optional decorations
+PASS bazaar: independent 13 structural states, 5 motion channels, 8 optional decorations
+PASS infinity: independent 13 structural states, 5 motion channels, 8 optional decorations
+PASS aether: independent 13 structural states, 10 motion channels, 8 optional decorations
+PASS 156 unique structural meshes; 1,326,353 structural vertices; 65 new-world motion channels
+PASS: parsed 79 Java source files

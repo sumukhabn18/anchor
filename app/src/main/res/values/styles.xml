@@ -1,0 +1,27 @@
+<resources>
+    <style name="Theme.Anchor" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#9BEFBC</item>
+        <item name="android:statusBarColor">#0A1014</item>
+        <item name="android:navigationBarColor">#0A1014</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">#0A1014</item>
+        <item name="android:alertDialogTheme">@style/Theme.Anchor.Dialog</item>
+    </style>
+    <style name="Theme.Anchor.Dialog" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">#182A33</item>
+        <item name="android:textColorPrimary">#F2FFF8</item>
+        <item name="android:textColorSecondary">#A8C4BA</item>
+        <item name="android:colorAccent">#9BEFBC</item>
+    </style>
+    <style name="WidgetRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textColor">#E9F3EC</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+    </style>
+</resources>

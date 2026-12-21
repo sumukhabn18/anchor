@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Anchor</string>
+    <string name="accessibility_description">When you start a Focus session, Anchor identifies selected apps in the foreground to interrupt them during focus. If you opt into short-video estimates, it also checks temporary on-screen accessibility labels for Reels and Shorts and counts detected scrolls. Other app content is not saved or shared. You can disable either feature any time.</string>
+</resources>

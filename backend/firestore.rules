@@ -1,0 +1,7 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All writes and reads are through the Admin SDK on Cloud Run. Do not deploy over an unrelated project.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

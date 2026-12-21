@@ -1,0 +1,7 @@
+# Copy to vocabulary-public.properties to turn on online AI definitions.
+# These are your own Firebase Android app's public client values and your backend URL (see docs/AI_VOCABULARY_V46.md).
+# Without this file the app builds and runs with the offline dictionary only.
+ANCHOR_FIREBASE_APP_ID=1:000000000000:android:0000000000000000
+ANCHOR_FIREBASE_API_KEY=your-firebase-android-api-key
+ANCHOR_FIREBASE_PROJECT=your-firebase-project-id
+ANCHOR_API_URL=https://your-backend.example.run.app

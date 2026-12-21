@@ -1,0 +1,96 @@
+plugins {
+    id 'com.android.application'
+}
+
+// These are PUBLIC configuration values, never service-account keys or signing passwords.
+def commerce = { String key -> (System.getenv(key) ?: '').trim() }
+def quoted = { String v -> groovy.json.JsonOutput.toJson(v) }
+def commerceEnabled = commerce('ANCHOR_COMMERCE_ENABLED') == 'true'
+// Public settings from the registered Android app and the existing Mumbai Cloud Run service.
+def vocabularyDefaults = new Properties()
+// Optional: without this file (e.g. a fresh clone) the build simply has online AI definitions off.
+def vocabularyFile = file('vocabulary-public.properties')
+if (vocabularyFile.exists()) vocabularyFile.withInputStream { vocabularyDefaults.load(it) }
+def vocabAiEnabled = (System.getenv('ANCHOR_VOCAB_AI_ENABLED') ?: (!commerceEnabled && vocabularyFile.exists()).toString()) == 'true'
+def appConfig = { String key ->
+    commerce(key) ?: (vocabAiEnabled && !commerceEnabled ? vocabularyDefaults.getProperty(key, '') : '')
+}
+def keys = ['ANCHOR_API_URL','ANCHOR_FIREBASE_API_KEY','ANCHOR_FIREBASE_APP_ID','ANCHOR_FIREBASE_PROJECT','ANCHOR_ENTITLEMENT_PUBLIC_KEY']
+if (vocabAiEnabled && (['ANCHOR_API_URL','ANCHOR_FIREBASE_API_KEY','ANCHOR_FIREBASE_APP_ID','ANCHOR_FIREBASE_PROJECT'].any { !appConfig(it) } || !appConfig('ANCHOR_API_URL').startsWith('https://'))) {
+    throw new GradleException('AI vocabulary build requires HTTPS API URL and public Firebase settings; see docs/AI_VOCABULARY_V46.md')
+}
+if (commerceEnabled && (keys.any { !commerce(it) } || !commerce('ANCHOR_API_URL').startsWith('https://'))) {
+    throw new GradleException('Commercial build requires all public configuration values and an HTTPS backend URL.')
+}
+// The offline dictionary is 126 MB, over GitHub's file limit, so a public clone carries it zipped
+// (dictionary/english.db.zip) and it is unpacked into build/ here. A checkout with the raw file skips this.
+def rawDictionary = file('src/main/assets/vocabulary/english.db')
+def zippedDictionary = file('dictionary/english.db.zip')
+def unpackedDictionary = "$buildDir/generated/dictionary-assets"
+tasks.register('unpackDictionary', Copy) {
+    onlyIf { !rawDictionary.exists() && zippedDictionary.exists() }
+    from { zipTree(zippedDictionary) }
+    into "$unpackedDictionary/vocabulary"
+}
+tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'unpackDictionary' }
+android {
+    sourceSets { main { assets.srcDirs += [unpackedDictionary] } }
+    buildFeatures { buildConfig true }
+    namespace 'com.anchor.focus'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.anchor.focus'
+        testInstrumentationRunner 'com.anchor.focus.VocabularyDeviceChecks'
+        minSdk 26
+        targetSdk 36
+        versionCode 49
+        versionName '47.1.0'
+        manifestPlaceholders = [anchorAppName: 'Anchor']
+        buildConfigField 'boolean', 'COMMERCE_ENABLED', commerceEnabled.toString()
+        buildConfigField 'boolean', 'VOCAB_AI_ENABLED', vocabAiEnabled.toString()
+        keys.each { k -> buildConfigField 'String', k, quoted(appConfig(k)) }
+    }
+    signingConfigs {
+        release {
+            if (System.getenv('ANCHOR_KEYSTORE')) {
+                storeFile file(System.getenv('ANCHOR_KEYSTORE'))
+                storePassword System.getenv('ANCHOR_STORE_PASSWORD')
+                keyAlias System.getenv('ANCHOR_KEY_ALIAS')
+                keyPassword System.getenv('ANCHOR_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            // Side-by-side install: never replace a working Anchor beta unexpectedly.
+            applicationIdSuffix '.studio18'
+            versionNameSuffix '-debug'
+            manifestPlaceholders = [anchorAppName: 'Anchor']
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Google Code Scanner: user-triggered QR/barcode mission, no CAMERA permission needed.
+dependencies {
+    implementation 'com.android.billingclient:billing:8.0.0'
+    implementation 'com.google.firebase:firebase-auth:24.2.0'
+    implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'
+    // Filament: PBR rendering for all 13 asset-backed fantasy realms.
+    implementation 'com.google.android.filament:filament-android:1.75.1'
+    implementation 'com.google.android.filament:gltfio-android:1.75.1'
+    implementation 'com.google.android.filament:filament-utils-android:1.75.1'
+}

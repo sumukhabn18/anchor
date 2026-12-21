@@ -1,0 +1,110 @@
+[
+  {
+    "realm": "sakura",
+    "bytes": 4714244,
+    "meshes": 126,
+    "nodes": 127,
+    "animationChannels": 38,
+    "triangles": 111036,
+    "stageNodes": 126
+  },
+  {
+    "realm": "sol",
+    "bytes": 3624212,
+    "meshes": 73,
+    "nodes": 74,
+    "animationChannels": 18,
+    "triangles": 101752,
+    "stageNodes": 73
+  },
+  {
+    "realm": "jade",
+    "bytes": 4985616,
+    "meshes": 99,
+    "nodes": 100,
+    "animationChannels": 18,
+    "triangles": 124576,
+    "stageNodes": 99
+  },
+  {
+    "realm": "chola",
+    "bytes": 3191280,
+    "meshes": 74,
+    "nodes": 75,
+    "animationChannels": 18,
+    "triangles": 84044,
+    "stageNodes": 74
+  },
+  {
+    "realm": "emerald",
+    "bytes": 3595072,
+    "meshes": 73,
+    "nodes": 74,
+    "animationChannels": 18,
+    "triangles": 99318,
+    "stageNodes": 73
+  },
+  {
+    "realm": "lotus",
+    "bytes": 3512144,
+    "meshes": 94,
+    "nodes": 95,
+    "animationChannels": 38,
+    "triangles": 117160,
+    "stageNodes": 94
+  },
+  {
+    "realm": "arcane",
+    "bytes": 3228048,
+    "meshes": 94,
+    "nodes": 95,
+    "animationChannels": 26,
+    "triangles": 92978,
+    "stageNodes": 94
+  },
+  {
+    "realm": "moonlit",
+    "bytes": 2970492,
+    "meshes": 94,
+    "nodes": 95,
+    "animationChannels": 26,
+    "triangles": 81786,
+    "stageNodes": 94
+  },
+  {
+    "realm": "celestial",
+    "bytes": 3155812,
+    "meshes": 94,
+    "nodes": 95,
+    "animationChannels": 26,
+    "triangles": 89536,
+    "stageNodes": 94
+  },
+  {
+    "realm": "skyglass",
+    "bytes": 3763656,
+    "meshes": 99,
+    "nodes": 100,
+    "animationChannels": 26,
+    "triangles": 97704,
+    "stageNodes": 99
+  },
+  {
+    "realm": "bazaar",
+    "bytes": 4864832,
+    "meshes": 100,
+    "nodes": 101,
+    "animationChannels": 26,
+    "triangles": 120782,
+    "stageNodes": 100
+  },
+  {
+    "realm": "infinity",
+    "bytes": 3242552,
+    "meshes": 131,
+    "nodes": 132,
+    "animationChannels": 62,
+    "triangles": 92432,
+    "stageNodes": 131
+  }
+]

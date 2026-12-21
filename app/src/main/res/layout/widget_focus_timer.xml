@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="14dp"
+    android:background="@drawable/widget_focus_active_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="31dp"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/focus_widget_title"
+            android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="match_parent" android:gravity="center_vertical"
+            android:text="ANCHOR  ·  FOCUS" android:textSize="15sp"
+            android:fontFamily="sans-serif-medium" android:textColor="#F0FFF6"/>
+        <TextView android:id="@+id/focus_widget_seed_count"
+            android:layout_width="wrap_content" android:layout_height="26dp"
+            android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp"
+            android:background="@drawable/widget_outline_bg"
+            android:text="0 SEEDS" android:textSize="11sp" android:textColor="#A7F1C2"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:orientation="vertical"
+        android:gravity="center">
+        <TextView android:id="@+id/focus_widget_status"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:text="READY TO FOCUS"
+            android:textColor="#A6F2C5" android:textSize="11sp"
+            android:fontFamily="sans-serif-medium"/>
+        <Chronometer android:id="@+id/focus_widget_chronometer"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="3dp" android:gravity="center"
+            android:textSize="40sp" android:textColor="#F0FFF6"
+            android:fontFamily="sans-serif-light" android:visibility="gone"/>
+        <TextView android:id="@+id/focus_widget_time"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="3dp" android:gravity="center"
+            android:text="25:00" android:textSize="40sp"
+            android:textColor="#F0FFF6" android:fontFamily="sans-serif-light"/>
+        <TextView android:id="@+id/focus_widget_hint"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:gravity="center"
+            android:ellipsize="end" android:maxLines="2"
+            android:text="Complete an hour to earn a forest seed"
+            android:textColor="#9EB7AC" android:textSize="11sp"/>
+    </LinearLayout>
+    <ProgressBar android:id="@+id/focus_widget_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="5dp"
+        android:layout_marginBottom="8dp" android:max="100"
+        android:progress="0" android:progressTint="#9BEFBC"
+        android:progressBackgroundTint="#2C4647" />
+    <LinearLayout android:id="@+id/focus_widget_presets"
+        android:layout_width="match_parent" android:layout_height="42dp"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/focus_widget_button25"
+            android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="42dp" android:gravity="center"
+            android:background="@drawable/widget_outline_bg"
+            android:text="25 MIN" android:textSize="12sp"
+            android:fontFamily="sans-serif-medium" android:textColor="#EAF8EE"/>
+        <TextView android:id="@+id/focus_widget_button50"
+            android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="42dp" android:layout_marginStart="7dp"
+            android:gravity="center" android:background="@drawable/widget_outline_bg"
+            android:text="50 MIN" android:textSize="12sp"
+            android:fontFamily="sans-serif-medium" android:textColor="#EAF8EE"/>
+        <TextView android:id="@+id/focus_widget_button60"
+            android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="42dp" android:layout_marginStart="7dp"
+            android:gravity="center" android:background="@drawable/widget_focus_bg"
+            android:text="60 MIN" android:textSize="12sp"
+            android:fontFamily="sans-serif-medium" android:textColor="#102219"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/focus_widget_running_controls"
+        android:layout_width="match_parent" android:layout_height="42dp"
+        android:orientation="horizontal" android:visibility="gone">
+        <TextView android:id="@+id/focus_widget_toggle"
+            android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="42dp" android:gravity="center"
+            android:background="@drawable/widget_focus_bg"
+            android:text="Ⅱ  PAUSE" android:textSize="13sp"
+            android:fontFamily="sans-serif-medium" android:textColor="#102219"/>
+        <TextView android:id="@+id/focus_widget_open"
+            android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="42dp" android:layout_marginStart="9dp"
+            android:gravity="center" android:background="@drawable/widget_outline_bg"
+            android:text="OPEN FOCUS" android:textSize="11sp"
+            android:fontFamily="sans-serif-medium" android:textColor="#F0FFF6"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="20dp"
+        android:layout_marginTop="5dp" android:gravity="center"
+        android:text="FOCUS EARNS WORLD POINTS"
+        android:textSize="11sp" android:textColor="#779F90"/>
+</LinearLayout>

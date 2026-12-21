@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center_vertical"
+    android:padding="13dp" android:background="@drawable/widget_tasks_bg">
+    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+        android:layout_width="match_parent" android:layout_height="43dp">
+        <TextView android:id="@+id/task_compact_title" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="match_parent"
+            android:gravity="center_vertical" android:text="ANCHOR · TODAY"
+            android:textSize="12sp" android:textColor="#B7F5D1" android:fontFamily="sans-serif-medium"/>
+        <TextView android:id="@+id/task_compact_add"
+            android:layout_width="43dp" android:layout_height="43dp"
+            android:gravity="center" android:text="+" android:textSize="24sp"
+            android:textColor="#102219" android:background="@drawable/widget_focus_bg"
+            android:contentDescription="Add task"/>
+    </LinearLayout>
+    <TextView android:id="@+id/task_compact_count" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="10dp"
+        android:text="0 tasks" android:textColor="#F0FFF6"
+        android:fontFamily="sans-serif-light" android:textSize="28sp"/>
+    <ProgressBar android:id="@+id/task_compact_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="5dp"
+        android:layout_marginTop="8dp" android:progressTint="#9BEFBC"
+        android:progressBackgroundTint="#304B48" android:max="100" />
+    <TextView android:id="@+id/task_compact_next" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1"
+        android:gravity="center_vertical" android:maxLines="2" android:ellipsize="end"
+        android:text="All done for today" android:textColor="#AAC5B7" android:textSize="13sp"/>
+    <TextView android:id="@+id/task_compact_open" android:layout_width="match_parent"
+        android:layout_height="34dp" android:gravity="center"
+        android:text="OPEN TASKS  ›" android:textSize="12sp"
+        android:fontFamily="sans-serif-medium" android:textColor="#F0FFF6"
+        android:background="@drawable/widget_outline_bg"/>
+</LinearLayout>

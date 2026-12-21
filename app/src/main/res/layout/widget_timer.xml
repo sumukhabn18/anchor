@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp"
+    android:background="@drawable/widget_bg">
+    <TextView android:id="@+id/timer_widget_title"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="✦  ANCHOR TIMER" android:textSize="15sp"
+        android:fontFamily="sans-serif-medium" android:textColor="#A7F1C2"/>
+    <TextView android:id="@+id/timer_widget_status"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:gravity="center"
+        android:text="READY · COUNTDOWN" android:textSize="11sp"
+        android:textColor="#9EB7AC"/>
+    <Chronometer android:id="@+id/timer_widget_live"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:gravity="center"
+        android:fontFamily="sans-serif-light" android:textSize="40sp"
+        android:textColor="#F0FFF6" android:visibility="gone"/>
+    <TextView android:id="@+id/timer_widget_static"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:gravity="center"
+        android:fontFamily="sans-serif-light" android:text="25:00"
+        android:textSize="40sp" android:textColor="#F0FFF6"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="44dp"
+        android:orientation="horizontal">
+        <TextView android:id="@+id/timer_widget_start"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp"
+            android:gravity="center" android:text="▶  START 25m"
+            android:background="@drawable/widget_focus_bg"
+            android:textSize="12sp" android:textColor="#102219"/>
+        <TextView android:id="@+id/timer_widget_open"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp"
+            android:layout_marginStart="8dp" android:gravity="center"
+            android:text="OPEN ↗" android:background="@drawable/widget_outline_bg"
+            android:textSize="12sp" android:textColor="#EAF8EE"/>
+    </LinearLayout>
+</LinearLayout>

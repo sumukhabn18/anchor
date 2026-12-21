@@ -1,0 +1,30 @@
+{
+  "wordnet": {
+    "file": "wordnet.zip",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip",
+    "sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+    "credits": "WordNet 3.0, Princeton University, 2006",
+    "license": "Princeton WordNet 3.0 license"
+  },
+  "wiktionary": {
+    "file": "kaikki-English-202610.jsonl.gz",
+    "url": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz",
+    "sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+    "credits": "English Wiktionary contributors, English Wiktionary dump 2026-10-01, extracted 2026-10-30 by Tatu Ylönen’s Wiktextract, Kaikki.org",
+    "license": "CC BY-SA 4.0"
+  },
+  "slang": {
+    "file": "slang.html",
+    "url": "https://en.wikipedia.org/w/index.php?title=Glossary_of_2020s_slang&oldid=1389970809",
+    "sha256": "3028139b42a0bd5a017e24494b78e52d1c432de746f9dceb61ee89da6b67e168",
+    "credits": "English Wikipedia contributors, Glossary of 2020s slang, revision 1389970809",
+    "license": "CC BY-SA 4.0"
+  },
+  "license": {
+    "file": "cc-by-sa.txt",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+    "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+    "credits": "Creative Commons",
+    "license": "License text"
+  }
+}

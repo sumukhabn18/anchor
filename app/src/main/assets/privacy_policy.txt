@@ -1,0 +1,26 @@
+ANCHOR — PRIVACY & PERMISSIONS
+
+Anchor keeps your tasks, notes, subtasks, completion history, focus sessions, forest rewards, and wake-up alarm schedules locally on your Android device. Core productivity does not require an account.
+
+OPTIONAL USAGE ACCESS
+If enabled in Android settings, Anchor reads device app usage statistics to show usage rankings and apply the app limits you choose. These statistics are processed on the device.
+
+OPTIONAL OVERLAY
+With your permission, Anchor displays a temporary overlay for selected distracting apps during Focus and Mindful Pause. No Accessibility service is requested; individual Reels/Shorts counts are not available.
+
+ALARMS AND NOTIFICATIONS
+Anchor uses alarm and notification permissions for reminders, focus completion sound and wake-up challenges. These depend on Android system permissions and device settings.
+
+DATA STORAGE, EXPORT AND DELETION
+Anchor has no ads or crash analytics. The optional commercial edition uses network access for Firebase Authentication, Google Play Billing and purchase verification. Your email and account identifiers are processed by Firebase; purchase tokens and verified entitlements are processed by Anchor's server. Google handles payment details. No tasks, alarms, usage history or world progress are uploaded by the purchase service. Local data remains until removed in the app or by clearing its storage/uninstalling. You can export a JSON backup to a file you choose. That file may contain private task, alarm and usage information and must be protected or deleted separately.
+
+PERMISSION CONTROL
+You can revoke Usage Access or overlay access in Android Settings at any time. Features that need those permissions will stop working.
+
+DEVELOPER CONTACT
+Before a public Google Play release, the developer must add a verified support email and a public HTTPS privacy policy page. The current file is included for an early beta; review it against the exact release build.
+
+OPTIONAL SCANNER, CAMERA AND MOTION MISSIONS
+Some custom wake-up challenges ask you to scan a previously saved barcode/QR code or retake a reference photo. QR/code scanning uses a Google Play services component that may download a scanner module on first use; Google Play services has its own privacy terms. Anchor stores only a SHA-256 fingerprint of a code, not the raw text. Photo matching launches the system camera app and stores only an approximate local image fingerprint, not the captured image. Matching may fail in poor light. Optional step detection can ask for Physical Activity access. Squat movement recognition is approximate. All camera/motion missions provide a Math fallback.
+
+The commercial edition supports a one-time purchase, not a subscription. The local edition has payments disabled. Delete the optional online account from Settings → Anchor Pro; local data stays on the device. The backend removes raw purchase tokens when an account is deleted but may retain limited pseudonymous payment/anti-abuse records. A public privacy policy and deletion URL must be configured before store publication. R8 and application signing do not prevent every form of reverse engineering. Keep a backup Clock alarm until Anchor has been tested on your phone.

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/alarm_item_root"
+    android:layout_width="match_parent" android:layout_height="70dp"
+    android:layout_marginBottom="6dp" android:background="@drawable/widget_row_bg"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:paddingStart="12dp" android:paddingEnd="10dp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/alarm_item_time"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:singleLine="true" android:text="7:00 AM"
+            android:textSize="21sp" android:fontFamily="sans-serif-medium"
+            android:textColor="#F0FFF6"/>
+        <TextView android:id="@+id/alarm_item_name"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:singleLine="true" android:ellipsize="end"
+            android:text="Wake up · Every day" android:textSize="13sp"
+            android:textColor="#9BB5A8"/>
+    </LinearLayout>
+    <TextView android:id="@+id/alarm_item_toggle"
+        android:layout_width="52dp" android:layout_height="36dp"
+        android:layout_marginStart="8dp" android:gravity="center"
+        android:text="ON" android:contentDescription="Toggle alarm"
+        android:textColor="#B3F2CC" android:textSize="12sp"
+        android:background="@drawable/widget_outline_bg"/>
+</LinearLayout>

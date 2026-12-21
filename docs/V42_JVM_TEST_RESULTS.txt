@@ -1,0 +1,12 @@
+PASS 818 economy checks; 592332 Essence / 600h = 987.22 focus hours; 273650 virtual area units
+PASS 7721 campaign unlock, display, and sound-mix assertions
+PASS: 34 Focus guard and payment-exemption assertions
+PASS Mindful rules 13 assertions
+PASS Pomodoro plan 40 assertions
+PASS ambient sound generator, 22050 PCM frames; active samples 22046
+PASS 8 duration-format assertions
+PASS 3014 usage timeline assertions
+PASS 42 Mindful visit/countdown assertions
+PASS Home rotation (2,000 transitions), RSA verification, tamper rejection, validity window, account hash
+PASS 34 saved-ledger, v22-to-v23 migration, backup and decoration checks
+PASS: 1597 wake challenge generator assertions

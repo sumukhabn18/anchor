@@ -1,0 +1,21 @@
+# Anchor v41 — v39 restored + commercial foundation
+
+Base: exact Anchor v39 source, NOT v40. Internal version code 41 lets existing v40 devices upgrade. Original app ID com.anchor.focus and APK signing workflow retained. The four Home tiles, navigation, themes and previous interface are retained. Rotating motivational lines replace the greeting on each return to Home/resume. World tile reads real Essence. Ring's redundant continuous invalidation removed; idle ticker 15 seconds instead of 1, selected full-screen theme disables moving ambient layer, hidden theme animation stops and honors battery saver, sound service wakes for actual fade only. Focus guard is not deliberately slowed and is kept running when Mindful Pause is enabled. No measured battery claim.
+
+## Build the local APK now
+Run `BUILD_ANCHOR.ps1` in PowerShell after extracting. Commerce is disabled in this ordinary build. Every v39 feature remains accessible, no mandatory login or paywall. Signed APK at `dist/Anchor.apk` after successful compilation/signing. Keep the original keystore and install over the existing app. All 33 GLB/OGG assets are byte-identical to v39. The latest paid build is deliberately separate: `BUILD_PLAY_BUNDLE.ps1` requires `commerce.local.ps1` populated with your real deployed public config.
+
+## Commercial implementation
+See `docs/COMMERCIAL_SETUP.md` for deployment steps, ownership and security limits. Java Billing Library 8.0.0, Firebase Authentication 24.2.0 (email/password, verification/reset), optional Settings-only Pro screen, Google Play localized price, non-consumable purchase, restoration, Cloud Run Node server, Firestore ledger, Pub/Sub RTDN private service, server-side Google purchase verification/acknowledgement, signed seven-day offline entitlement, web privacy and account deletion templates. Billing must be configured before it can operate. The purchase UI is NOT active in the local build. No account is needed for core app. Crash monitoring not added. New internet permission supports optional commerce; no Accessibility added.
+
+Pro feature choices are a starting proposal: all 13 worlds and core functions remain free, paid switching to eight additional themes, four quick sound presets, and custom motivational line. All sounds can still be mixed manually. Existing selected themes/saved mixes are not deleted. ₹199 suggested, actual price must be selected in Play Console. Do not release with these tier choices until approved. Lifetime purchase is for the listed features, not an unlimited promise of all future updates. No automatic entitlement for sideloaded users.
+
+## Tests completed in source environment
+- Java parser: 79 source files. XML and v39/current world/alarm contracts passed. No Android SDK/API compilation performed.
+- JVM: 2,000 quote transitions, RSA verification/tamper/expiry, 818 economy, 7,721 campaign/sound, 3,014 usage timeline, 42 Mindful Gate, 34 Focus guard, 34 save migration, 20 core/20 geometry, 40 Pomodoro, 13 mindful rules, 8 duration formatting; sound generator test.
+- Node syntax: server, public pages; 3 unit suites for purchase states, signed proof, RTDN routing. Not an integration test with Firebase or Google. Backend dependencies not installed/locked or scanned here; do this before deployment.
+- All 33 original GLB/OGG assets compared byte-for-byte. All 13 world asset validators passed.
+- Not verified: Android Gradle build, dependency resolution, AAB/APK signature, Play policy, real purchases/refunds/restore, account deletion in real Firebase, GPU performance, battery consumption, app blocking or alarms on phone. Screen time remains Android usage-event estimate; Reels/Shorts exact counts unavailable. Full launch audit required.
+
+## Important
+The APK cannot contain private backend credentials. Only public Firebase identifiers and RSA verification public key are included in the commercial build. Deployment, payment profile, Play purchase product, IAM, Pub/Sub, database rules, published privacy/deletion URLs, testing and retention policy are necessary owner configuration. Never upload the original signing keystore/passwords, or entitlement private key. Retain full v41 ZIP and original v39 ZIP. Do not uninstall your current app merely to install a new build.

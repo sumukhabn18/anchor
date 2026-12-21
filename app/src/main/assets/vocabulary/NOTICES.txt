@@ -1,0 +1,22 @@
+Anchor offline English dictionary
+
+WordNet 3.0 © 2006 Princeton University. WordNet definitions and examples retain the Princeton WordNet license. The complete copyright notice and disclaimer are included in WordNet-LICENSE.txt and in the database.
+https://wordnet.princeton.edu/license-and-commercial-use
+
+English Wiktionary contributors. English Wiktionary dump of October 1, 2026, extracted October 30, 2026 by Kaikki.org using Wiktextract. Definitions were selected, reordered, normalized and indexed. Only unreferenced editor-written use examples were retained from the Wiktionary data. Each source link opens the entry, whose History credits its contributors.
+https://kaikki.org/dictionary/English/
+https://en.wiktionary.org/
+
+English Wikipedia contributors. Glossary of 2020s slang, revision 1389970809. Cited glossary explanations were extracted, shortened where necessary and indexed.
+https://en.wikipedia.org/w/index.php?oldid=1389970809
+
+Wikimedia-derived definitions, Anchor's editorial adaptations and the selection and arrangement of the combined lexical database are available under Creative Commons Attribution-ShareAlike 4.0 International. The separate WordNet material retains its original license. Source links and notices travel with the definitions. The full Creative Commons license is included in CC-BY-SA-4.0.txt and in the database.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The online Free Dictionary API supplies attribution and the license for each returned entry. Anchor stores that information alongside its source page. Entries marked CC BY-SA 3.0 retain that license.
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Data extraction reference: Tatu Ylönen (2022), Wiktextract: Wiktionary as Machine-Readable Structured Data, Proceedings of LREC.
+https://aclanthology.org/2022.lrec-1.140/
+
+To install a small data update, choose an Anchor dictionary pack signed by the publisher of this app.
