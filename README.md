@@ -11,7 +11,8 @@ An offline-first Android app for getting things done: tasks, focus sessions, wak
 - **World** — 13 realms rendered with [Filament](https://github.com/google/filament), each with its own sky, palette and particles, built up district by district.
 - **Alarms** — wake-up missions (maths, colour, memory, typing and more), custom sounds, timer and stopwatch.
 - **Notes & Vocabulary Lab** — multiline notes and vocabulary notebooks backed by an offline English dictionary (~770k Wiktionary entries + WordNet); optional online AI definitions through your own backend.
-- **Widgets** — tasks, focus, alarm and timer widgets that update as you work.
+- **Widgets** — tasks (with tickable subtask checklists), focus, alarm and timer widgets that update as you work.
+- **Fully free** — every theme, sound mix and feature is unlocked; there is no paid tier.
 
 Everything is stored on the device. No account is needed.
 

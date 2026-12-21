@@ -460,7 +460,7 @@ public final class MainActivity extends Activity {
                 sub.setGravity(Gravity.CENTER_VERTICAL);sub.setMinHeight(d(48));
                 sub.setPadding(d(10),d(9),d(8),d(9));
                 sub.setContentDescription((s.done?"Mark incomplete: ":"Complete subtask: ")+s.name);
-                tile.addView(sub);sub.setOnClickListener(v->{TaskStore.toggleSubtask(this,t.id,index);render(false);});}
+                tile.addView(sub);sub.setOnClickListener(v->{if(TaskStore.toggleSubtask(this,t.id,index)&&filter!=4)toast("All steps done · moved to Done");render(false);});}
             gap(tile,8);tile.addView(text(t.subtaskDone()+" / "+t.subtasks.size()+" steps complete",13,MINT,true));
         }
         if(selecting){ // in selection mode a tap anywhere on the card only toggles its selection
@@ -954,7 +954,11 @@ public final class MainActivity extends Activity {
     }
     private void settings(){
         header("Personalize your space","Settings.","Everything you do not need every day, in one place.");
-        settingsAction("Anchor Plus",Commerce.status(this),()->startActivity(new Intent(this,AnchorProActivity.class)));
+        String line=Commerce.prefs(this).getString("home_line","");
+        settingsAction("Today line",line.isEmpty()?"Write your own greeting for the home screen":line,()->{
+            EditText e=new EditText(this);e.setText(line);e.setHint("Leave empty for the rotating greeting");
+            new AlertDialog.Builder(this).setTitle("Today line").setView(e).setNegativeButton("Cancel",null)
+                .setPositiveButton("Save",(a,b)->{Commerce.prefs(this).edit().putString("home_line",e.getText().toString().trim()).apply();render(false);}).show();});
         gap(body,12);
         TextView openThemes=new TextView(this);
         openThemes.setText("✦  Animated themes · 11 styles");

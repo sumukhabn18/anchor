@@ -46,7 +46,7 @@ final class Commerce {
     static boolean subscribed(Context c){JSONObject o=current(c);return o!=null&&SUBSCRIPTION.equals(o.optString("product"))&&"pro".equals(o.optString("tier"));}
     /** Owner access is granted server-side (Firestore anchorGrants/{uid}); the app only reads the signed claim. */
     static boolean ownerGrant(Context c){JSONObject o=current(c);return o!=null&&"owner".equals(o.optString("grant"))&&"pro".equals(o.optString("tier"));}
-    static boolean restricted(Context c){return enabled()&&!pro(c);}
+    static boolean restricted(Context c){return false;} // Anchor is fully free: every theme, mix and feature is unlocked
     static String status(Context c){
         if(!enabled())return "Development edition · purchases off";
         JSONObject o=current(c);
@@ -60,7 +60,7 @@ final class Commerce {
             default: return renews.isEmpty()?"Plus · active":"Plus · renews "+renews;
         }
     }
-    static String homeLine(Context c,String fallback){String custom=prefs(c).getString("home_line","");return pro(c)&&!custom.trim().isEmpty()?custom:fallback;}
+    static String homeLine(Context c,String fallback){String custom=prefs(c).getString("home_line","");return !custom.trim().isEmpty()?custom:fallback;}
     static void clear(Context c){prefs(c).edit().remove("proof").remove("last_attempt").remove("last_uid").apply();}
     static void refreshIfDue(Context c){FirebaseUser u=user(c);if(u==null||!u.isEmailVerified())return;SharedPreferences p=prefs(c);long now=System.currentTimeMillis();long last=p.getLong("last_attempt",0);if(u.getUid().equals(p.getString("last_uid",""))&&now>=last&&now-last<6L*3600*1000)return;
         p.edit().putLong("last_attempt",now).putString("last_uid",u.getUid()).apply();request(c,"status",null,null,(ok,msg)->{});}

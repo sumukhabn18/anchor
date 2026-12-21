@@ -15,6 +15,8 @@ public final class WidgetActions extends BroadcastReceiver {
     static final String EXTRA_MINUTES = "minutes";
     static final String ROW_TOGGLE = "toggle";
     static final String ROW_EDIT = "edit";
+    static final String ROW_SUBTASK = "subtask";
+    static final String EXTRA_SUBTASK_INDEX = "subtask_index";
 
     @Override public void onReceive(Context context, Intent intent) {
         if (intent == null || intent.getAction() == null) return;
@@ -28,6 +30,8 @@ public final class WidgetActions extends BroadcastReceiver {
                                 | Intent.FLAG_ACTIVITY_SINGLE_TOP)
                         .putExtra(MainActivity.EXTRA_EDIT_TASK_ID, taskId);
                 context.startActivity(open);
+            } else if (ROW_SUBTASK.equals(intent.getStringExtra(EXTRA_ROW_OPERATION))) {
+                TaskStore.toggleSubtask(context, taskId, intent.getIntExtra(EXTRA_SUBTASK_INDEX, -1));
             } else {
                 TaskStore.toggle(context, taskId);
             }

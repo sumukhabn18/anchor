@@ -137,12 +137,12 @@ public final class TaskStore {
         if(!replaced)a.add(t);save(c,a);
     }
     public static synchronized void toggle(Context c,String id) {
-        List<Task> a=all(c);for(Task t:a)if(t.id.equals(id)){
-            if(t.recurring())t.lastDailyCompletion=t.doneToday()?"":today();else t.completed=!t.completed;
-            t.completedAt=t.doneToday()?today():"";
-            if(t.doneToday())logCompletion(c,t);else unlogCompletion(c,t);
-            save(c,a);ReminderScheduler.schedule(c,t);return;
-        }
+        List<Task> a=all(c);for(Task t:a)if(t.id.equals(id)){flip(c,t);save(c,a);ReminderScheduler.schedule(c,t);return;}
+    }
+    private static void flip(Context c,Task t){
+        if(t.recurring())t.lastDailyCompletion=t.doneToday()?"":today();else t.completed=!t.completed;
+        t.completedAt=t.doneToday()?today():"";
+        if(t.doneToday())logCompletion(c,t);else unlogCompletion(c,t);
     }
     public static synchronized void delete(Context c,String id) {
         List<Task> a=all(c);for(int i=0;i<a.size();i++)if(a.get(i).id.equals(id)){
@@ -236,10 +236,15 @@ public final class TaskStore {
         for(int i=a.length()-1;i>=Math.max(0,a.length()-80);i--){JSONObject row=a.optJSONObject(i);if(row!=null)items.add(row.optString("day")+" · "+row.optString("title"));}}
         catch(JSONException ignored){}return items;
     }
-    public static synchronized void toggleSubtask(Context c,String id,int index) {
+    /** Ticks a step; ticking the last open step completes the task, unticking one reopens it. Returns true if the task just completed. */
+    public static synchronized boolean toggleSubtask(Context c,String id,int index) {
         List<Task> a=all(c);for(Task t:a)if(t.id.equals(id)&&index>=0&&index<t.subtasks.size()){
-            t.lastSubtaskDay=today();t.subtasks.get(index).done=!t.subtasks.get(index).done;save(c,a);return;
+            t.lastSubtaskDay=today();t.subtasks.get(index).done=!t.subtasks.get(index).done;
+            boolean allDone=t.subtaskDone()==t.subtasks.size(),changed=allDone!=t.doneToday();
+            if(changed)flip(c,t);
+            save(c,a);if(changed)ReminderScheduler.schedule(c,t);return changed&&allDone;
         }
+        return false;
     }
     public static List<Task> todayTasks(Context c){
         List<Task> result=new ArrayList<>();for(Task t:ordered(c))if(t.onToday())result.add(t);
