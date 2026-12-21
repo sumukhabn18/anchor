@@ -341,6 +341,7 @@ public final class TaskStore {
             JSONArray blocked=new JSONArray();for(String pkg:blocked(c))blocked.put(pkg);
             result.put("blocked",blocked);
             result.put("wakeAlarms",WakeAlarmStore.backupArray(c));
+            result.put("habits",new JSONArray(p.getString(HabitStore.KEY,"[]")));
             result.put("limits",new JSONObject(p.getString(LIMITS,"{}")));
             result.put("reelHistory",new JSONObject(p.getString(REELS+"_history","{}")));
             result.put("shortsHistory",new JSONObject(p.getString(SHORTS+"_history","{}")));
@@ -369,6 +370,8 @@ public final class TaskStore {
             if(!RealmGameStore.validBackup(realmBackup,incomingCredit))return false;
             String decorBackup=root.optString("realmDecorationsV23",RealmDecorStore.EMPTY);
             if(!RealmDecorStore.validBackup(decorBackup))return false;
+            JSONArray habits=root.optJSONArray("habits"); // older backups have none: keep current habits
+            if(habits!=null){prefs(c).edit().putString(HabitStore.KEY,habits.toString()).apply();HabitWidget.refresh(c);}
             prefs(c).edit().putString(TASKS,tasks.toString()).putString(TASK_LOG,completed.toString())
                 .putString(FOCUS_LOG,focus.toString()).putString(TREES,trees.toString())
                 .putString(TREE_POSITIONS,root.optJSONArray("treePositions")==null?"[]":root.optJSONArray("treePositions").toString())

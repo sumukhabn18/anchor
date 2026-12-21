@@ -57,6 +57,11 @@ jobs:
           mkdir -p build/timer-test
           javac -d build/timer-test app/src/main/java/com/anchor/focus/TimerMath.java tests/TimerMathTest.java
           java -cp build/timer-test com.anchor.focus.TimerMathTest
+      - name: Habit scoring tests
+        run: |
+          mkdir -p build/habit-test
+          javac -encoding UTF-8 -d build/habit-test app/src/main/java/com/anchor/focus/HabitMath.java tests/HabitMathTest.java
+          java -cp build/habit-test com.anchor.focus.HabitMathTest
       - name: Build Android debug directly (NO wrapper-generation task)
         run: gradle assembleDebug --no-daemon --console=plain
       - uses: actions/upload-artifact@v4

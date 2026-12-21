@@ -43,8 +43,8 @@ android {
         testInstrumentationRunner 'com.anchor.focus.VocabularyDeviceChecks'
         minSdk 26
         targetSdk 36
-        versionCode 50
-        versionName '47.2.0'
+        versionCode 51
+        versionName '47.3.0'
         manifestPlaceholders = [anchorAppName: 'Anchor']
         buildConfigField 'boolean', 'COMMERCE_ENABLED', commerceEnabled.toString()
         buildConfigField 'boolean', 'VOCAB_AI_ENABLED', vocabAiEnabled.toString()

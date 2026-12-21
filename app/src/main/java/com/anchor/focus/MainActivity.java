@@ -282,7 +282,7 @@ public final class MainActivity extends Activity {
                 gap(tile,22);
                 TextView name=text(titles[i],22,TEXT,true);tile.addView(name);
                 gap(tile,7);tile.addView(text(captions[i],12,MUTED,false));
-                LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(0,d(222),1);
+                LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(0,d(196),1);
                 params.setMargins(d(3),d(3),d(7),d(7));line.addView(tile,params);
                 tile.setContentDescription("Open "+titles[i]+": "+captions[i]);
                 tile.setOnClickListener(v->navTo(target));AnchorMotion.touch(tile);
@@ -290,6 +290,23 @@ public final class MainActivity extends Activity {
             }
             body.addView(line);
         }
+        List<HabitStore.Habit> habits=HabitStore.all(this);
+        LinearLayout habitTile=row();habitTile.setPadding(d(18),d(14),d(18),d(14));
+        GradientDrawable habitBg=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{0xFF213E42,0xFF102029});
+        habitBg.setCornerRadius(d(24));habitBg.setStroke(d(1),0xFF355359);
+        habitTile.setBackground(new RippleDrawable(ColorStateList.valueOf(0x339BEFBC),habitBg,null));
+        TextView habitIcon=text("◎",30,MINT,true);habitIcon.setGravity(Gravity.CENTER);habitIcon.setBackground(shape(0xFF2E4C4D,17,0));
+        habitTile.addView(habitIcon,new LinearLayout.LayoutParams(d(56),d(56)));
+        LinearLayout habitText=new LinearLayout(this);habitText.setOrientation(LinearLayout.VERTICAL);habitText.setPadding(d(16),0,0,0);
+        habitText.addView(text("Habits",22,TEXT,true));
+        String habitCaption=habits.isEmpty()?"Anchor your first habit":HabitStore.doneToday(habits)+" of "+habits.size()+" today  ·  momentum "+HabitStore.overallMomentum(habits);
+        habitText.addView(text(habitCaption,12,MUTED,false));
+        habitTile.addView(habitText,new LinearLayout.LayoutParams(0,-2,1));
+        habitTile.addView(text("›",24,MINT,false));
+        habitTile.setContentDescription("Open Habits: "+habitCaption);
+        habitTile.setOnClickListener(v->startActivity(new Intent(this,HabitsActivity.class)));AnchorMotion.touch(habitTile);
+        LinearLayout.LayoutParams habitParams=new LinearLayout.LayoutParams(-1,-2);habitParams.setMargins(d(3),d(3),d(7),d(3));
+        body.addView(habitTile,habitParams);animated(habitTile,260);
         gap(body,13);
         TextView footer=text("One task. One session. One growing world.",12,MUTED,false);
         footer.setGravity(Gravity.CENTER);body.addView(footer);

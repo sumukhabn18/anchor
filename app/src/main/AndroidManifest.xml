@@ -65,6 +65,26 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/anchor_widget_info"/>
         </receiver>
+        <activity android:name=".HabitsActivity" android:exported="false"/>
+        <receiver android:name=".HabitWidget" android:exported="true" android:label="Anchor Habits">
+            <intent-filter>
+                <action android:name="android.intent.action.DATE_CHANGED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/habit_widget_info"/>
+        </receiver>
+        <receiver android:name=".HabitMapWidget" android:exported="true" android:label="Anchor Habit Map">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/habit_map_widget_info"/>
+        </receiver>
+        <service android:name=".HabitWidgetService" android:exported="true"
+            android:permission="android.permission.BIND_REMOTEVIEWS"/>
         <receiver android:name=".AlarmWidget" android:exported="true" android:label="Anchor Alarms">
             <intent-filter>
                 <action android:name="android.intent.action.DATE_CHANGED"/>

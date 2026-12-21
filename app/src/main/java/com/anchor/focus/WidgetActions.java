@@ -11,6 +11,8 @@ public final class WidgetActions extends BroadcastReceiver {
     static final String ACTION_FOCUS = "com.anchor.focus.FOCUS_CONTROL";
     static final String ACTION_FOCUS_START = "com.anchor.focus.FOCUS_START";
     static final String EXTRA_TASK_ID = "task_id";
+    static final String ACTION_HABIT = "com.anchor.focus.ACTION_HABIT";
+    static final String EXTRA_HABIT_ID = "habit_id";
     static final String EXTRA_ROW_OPERATION = "row_op";
     static final String EXTRA_MINUTES = "minutes";
     static final String ROW_TOGGLE = "toggle";
@@ -35,6 +37,13 @@ public final class WidgetActions extends BroadcastReceiver {
             } else {
                 TaskStore.toggle(context, taskId);
             }
+        } else if (ACTION_HABIT.equals(action)) {
+            String habitId = intent.getStringExtra(EXTRA_HABIT_ID);
+            if (habitId == null || habitId.isEmpty()) return;
+            if (ROW_EDIT.equals(intent.getStringExtra(EXTRA_ROW_OPERATION)))
+                context.startActivity(new Intent(context, HabitsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
+            else HabitStore.tap(context, habitId); // saving refreshes the habit widgets
+            return;
         } else if (ACTION_FOCUS_START.equals(action)) {
             int minutes = intent.getIntExtra(EXTRA_MINUTES, 25);
             if (minutes == 25 || minutes == 50 || minutes == 60) {
