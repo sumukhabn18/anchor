@@ -83,6 +83,13 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/habit_map_widget_info"/>
         </receiver>
+        <activity android:name=".HabitDetailActivity" android:exported="false"/>
+        <receiver android:name=".HabitMomentumWidget" android:exported="true" android:label="Anchor Momentum">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/habit_momentum_widget_info"/>
+        </receiver>
         <service android:name=".HabitWidgetService" android:exported="true"
             android:permission="android.permission.BIND_REMOTEVIEWS"/>
         <receiver android:name=".AlarmWidget" android:exported="true" android:label="Anchor Alarms">

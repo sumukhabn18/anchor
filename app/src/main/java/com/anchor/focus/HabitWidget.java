@@ -24,6 +24,7 @@ public final class HabitWidget extends AppWidgetProvider {
         for (int id : ids) update(c, m, id);
         if (ids.length > 0) m.notifyAppWidgetViewDataChanged(ids, R.id.habit_widget_list);
         HabitMapWidget.refresh(c);
+        HabitMomentumWidget.refresh(c);
     }
     private static void update(Context c, AppWidgetManager m, int id) {
         List<HabitStore.Habit> habits = HabitStore.all(c);

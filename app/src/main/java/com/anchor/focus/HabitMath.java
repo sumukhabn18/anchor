@@ -81,17 +81,66 @@ final class HabitMath {
         return s.get(s.size() / 2);
     }
 
-    /** The weekday clearly below the habit's average over the last eight weeks, or null. */
-    static DayOfWeek weakDay(Map<LocalDate, Integer> log, LocalDate start, LocalDate today, int target, int perWeek, boolean quit) {
-        int[] hit = new int[7], seen = new int[7]; int allHit = 0, all = 0;
+    /** {hits[7], seen[7]} per weekday (Monday first) over the last 56 finished days. */
+    static int[][] weekdays(Map<LocalDate, Integer> log, LocalDate start, LocalDate today, int target, boolean quit) {
+        int[] hit = new int[7], seen = new int[7];
         for (int k = 1; k <= 56; k++) {
             LocalDate d = today.minusDays(k); if (d.isBefore(start)) break;
-            int i = d.getDayOfWeek().getValue() - 1; seen[i]++; all++;
-            if (perWeek == 7 || quit ? covered(log, d, start, target, perWeek, quit) : count(log, d) > 0) { hit[i]++; allHit++; }
+            int i = d.getDayOfWeek().getValue() - 1; seen[i]++;
+            if (met(log, d, target, quit)) hit[i]++;
         }
-        if (all < 21) return null;
-        double avg = allHit / (double) all; int worst = -1; double worstRate = 2;
-        for (int i = 0; i < 7; i++) if (seen[i] >= 3) { double r = hit[i] / (double) seen[i]; if (r < worstRate) { worstRate = r; worst = i; } }
-        return worst >= 0 && avg - worstRate >= .25 ? DayOfWeek.of(worst + 1) : null;
+        return new int[][]{hit, seen};
+    }
+
+    /** The weekday clearly below the habit's average over the last eight weeks, or null. */
+    static DayOfWeek weakDay(Map<LocalDate, Integer> log, LocalDate start, LocalDate today, int target, int perWeek, boolean quit) {
+        int[][] w = weekdays(log, start, today, target, quit); int hits = 0, all = 0;
+        for (int i = 0; i < 7; i++) { hits += w[0][i]; all += w[1][i]; }
+        if (all < 21 || (perWeek < 7 && !quit)) return null; // rest days are planned, so they are not a weakness
+        int worst = -1; double worstRate = 2;
+        for (int i = 0; i < 7; i++) if (w[1][i] >= 3) { double r = w[0][i] / (double) w[1][i]; if (r < worstRate) { worstRate = r; worst = i; } }
+        return worst >= 0 && hits / (double) all - worstRate >= .25 ? DayOfWeek.of(worst + 1) : null;
+    }
+
+    /** Momentum for each of the last n days ending today; -1 before the habit started. A pending today repeats yesterday. */
+    static float[] momentumSeries(Map<LocalDate, Integer> log, LocalDate start, LocalDate today, int target, int perWeek, boolean quit, int n) {
+        float[] out = new float[n]; java.util.Arrays.fill(out, -1);
+        double alpha = 1 - Math.pow(.5, 1 / HALF_LIFE_DAYS), m = 0;
+        for (LocalDate d = start; !d.isAfter(today); d = d.plusDays(1)) {
+            float v = value(log, d, start, target, perWeek, quit);
+            if (!d.equals(today) || v >= 1f) m += alpha * (v - m);
+            int i = n - 1 - (int) ChronoUnit.DAYS.between(d, today);
+            if (i >= 0) out[i] = (float) (m * 100);
+        }
+        return out;
+    }
+
+    /** Momentum after n more days of always (keep) or never doing it. */
+    static int project(int momentum, int days, boolean keep) {
+        double fade = Math.pow(.5, days / HALF_LIFE_DAYS), goal = keep ? 100 : 0;
+        return (int) Math.round(goal + (momentum - goal) * fade);
+    }
+
+    /** Percent of days covered in each of the last n calendar months, oldest first; -1 with no finished day. */
+    static float[] months(Map<LocalDate, Integer> log, LocalDate start, LocalDate today, int target, int perWeek, boolean quit, int n) {
+        float[] out = new float[n];
+        for (int i = 0; i < n; i++) {
+            LocalDate first = today.withDayOfMonth(1).minusMonths(n - 1L - i), next = first.plusMonths(1); int ok = 0, all = 0;
+            for (LocalDate d = first; d.isBefore(next) && !d.isAfter(today); d = d.plusDays(1)) {
+                if (d.isBefore(start)) continue;
+                boolean c = covered(log, d, start, target, perWeek, quit);
+                if (d.equals(today) && !c) continue; // still pending
+                all++; if (c) ok++;
+            }
+            out[i] = all == 0 ? -1 : ok * 100f / all;
+        }
+        return out;
+    }
+
+    /** Check-ins per hour of day. */
+    static float[] hours(List<Integer> minutes) {
+        float[] out = new float[24];
+        for (int m : minutes) if (m >= 0 && m < 1440) out[m / 60]++;
+        return out;
     }
 }

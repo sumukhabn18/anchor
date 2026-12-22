@@ -29,6 +29,7 @@ public final class HabitsActivity extends Activity {
     private static final String[] FREQUENCY = {"Every day", "6× a week", "5× a week", "4× a week", "3× a week", "2× a week", "1× a week"};
     private AmbientMotionView atmosphere;
     private LinearLayout list; private TextView summary; private HabitMapView map;
+    private LinearLayout overview; private HabitChartView ring, trend; private TextView today;
 
     private int dp(float n) { return Math.round(n * getResources().getDisplayMetrics().density); }
     private TextView text(String value, int size, int color, boolean bold) {
@@ -68,6 +69,13 @@ public final class HabitsActivity extends Activity {
         root.addView(text("Habits", 32, TEXT, true)); space(root, 8);
         summary = text("", 15, MUTED, false); root.addView(summary); space(root, 18);
 
+        overview = vertical(); overview.setBackground(surface()); overview.setPadding(dp(18), dp(16), dp(18), dp(14));
+        LinearLayout head = row(); ring = new HabitChartView(this); head.addView(ring, new LinearLayout.LayoutParams(dp(84), dp(84)));
+        today = text("", 15, TEXT, false); today.setPadding(dp(16), 0, 0, 0); head.addView(today, new LinearLayout.LayoutParams(0, -2, 1));
+        overview.addView(head); space(overview, 14); overview.addView(text("OVERALL MOMENTUM", 11, MINT, true)); space(overview, 6);
+        trend = new HabitChartView(this); overview.addView(trend, new LinearLayout.LayoutParams(-1, dp(160)));
+        LinearLayout.LayoutParams overviewParams = new LinearLayout.LayoutParams(-1, -2); overviewParams.bottomMargin = dp(18); root.addView(overview, overviewParams);
+
         LinearLayout mapCard = vertical(); mapCard.setBackground(surface()); mapCard.setPadding(dp(18), dp(16), dp(18), dp(16));
         mapCard.addView(text("CONSISTENCY  ·  LAST 18 WEEKS", 11, MINT, true)); space(mapCard, 10);
         map = new HabitMapView(this); mapCard.addView(map, new LinearLayout.LayoutParams(-1, dp(150)));
@@ -88,6 +96,12 @@ public final class HabitsActivity extends Activity {
         int done = HabitStore.doneToday(habits);
         summary.setText(habits.isEmpty() ? "Anchor a new habit to something you already do every day."
             : done + " of " + habits.size() + " handled today  ·  overall momentum " + HabitStore.overallMomentum(habits));
+        overview.setVisibility(habits.isEmpty() ? View.GONE : View.VISIBLE);
+        if (!habits.isEmpty()) {
+            ring.set(new HabitChartView.Data(HabitChartView.RING, new float[]{done}, habits.size(), null, null, ""), "Handled today");
+            int left = habits.size() - done; today.setText(left == 0 ? "Everything is handled today." : left + (left == 1 ? " habit" : " habits") + " left today.");
+            trend.set(HabitChartView.momentum(HabitStore.overallSeries(habits, HabitStore.span(habits, 90))), "Overall momentum");
+        }
         map.set(HabitStore.map(habits, null, 18), 18);
         list.removeAllViews();
         if (habits.isEmpty()) { starters(); return; }
@@ -167,8 +181,13 @@ public final class HabitsActivity extends Activity {
         }
         card.addView(actions);
         card.setOnLongClickListener(v -> { options(h); return true; });
-        TextView more = text("Edit · delete  ›", 12, MUTED, false); more.setPadding(0, dp(10), 0, 0); more.setGravity(Gravity.END);
-        more.setOnClickListener(v -> options(h)); card.addView(more);
+        Runnable graphs = () -> startActivity(new android.content.Intent(this, HabitDetailActivity.class).putExtra(HabitDetailActivity.EXTRA_ID, h.id));
+        card.setOnClickListener(v -> graphs.run());
+        LinearLayout links = row();
+        TextView see = text("See graphs  ›", 14, MINT, true); see.setGravity(Gravity.CENTER_VERTICAL); see.setMinHeight(dp(48)); see.setOnClickListener(v -> graphs.run());
+        links.addView(see, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView more = text("Edit · delete  ›", 12, MUTED, false); more.setMinHeight(dp(48)); more.setGravity(Gravity.CENTER_VERTICAL);
+        more.setOnClickListener(v -> options(h)); links.addView(more); card.addView(links);
         return card;
     }
 

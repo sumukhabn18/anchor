@@ -31,6 +31,9 @@ final class HabitStore {
         int[] chain() { return HabitMath.chain(log, start, LocalDate.now(), target, perWeek, quit); }
         int momentum() { LocalDate t = LocalDate.now(); return HabitMath.momentum(log, start, t, t, target, perWeek, quit); }
         int momentumWeekAgo() { LocalDate t = LocalDate.now(); return HabitMath.momentum(log, start, t.minusDays(7), t, target, perWeek, quit); }
+        /** Days tracked, today included. */
+        int age() { return (int) Math.max(1, java.time.temporal.ChronoUnit.DAYS.between(start, LocalDate.now()) + 1); }
+        float[] series(int n) { return HabitMath.momentumSeries(log, start, LocalDate.now(), target, perWeek, quit, n); }
         /** Identity votes: every check-in (or clean day for a quit habit) is a vote for who you are becoming. */
         int votes() {
             int v = 0; LocalDate t = LocalDate.now();
@@ -93,6 +96,8 @@ final class HabitStore {
             if (n == 0) h.log.remove(t); else h.log.put(t, n);
             if (delta > 0 && !h.quit) { LocalTime now = LocalTime.now(); h.minutes.add(now.getHour() * 60 + now.getMinute());
                 while (h.minutes.size() > 90) h.minutes.remove(0); }
+            // Today's check-ins are the newest times, so an undo takes them back out.
+            for (int k = delta; k < 0 && !h.quit && !h.minutes.isEmpty(); k++) h.minutes.remove(h.minutes.size() - 1);
         }
         save(c, a);
     }
@@ -117,9 +122,19 @@ final class HabitStore {
         }
         return v;
     }
-    static int overallMomentum(List<Habit> habits) {
-        if (habits.isEmpty()) return 0; int s = 0; for (Habit h : habits) s += h.momentum(); return Math.round(s / (float) habits.size());
+    /** Average momentum per day. A habit's weight grows over its first 30 days, so adding one does not look like a slump. */
+    static float[] overallSeries(List<Habit> habits, int n) {
+        float[] sum = new float[n], weight = new float[n];
+        for (Habit h : habits) {
+            float[] v = h.series(n); int age = h.age();
+            for (int i = 0; i < n; i++) if (v[i] >= 0) { float w = Math.min(30, age - (n - 1 - i)); sum[i] += v[i] * w; weight[i] += w; }
+        }
+        for (int i = 0; i < n; i++) sum[i] = weight[i] == 0 ? -1 : sum[i] / weight[i];
+        return sum;
     }
+    static int overallMomentum(List<Habit> habits) { return Math.max(0, Math.round(overallSeries(habits, 1)[0])); }
+    /** Days to plot: up to max, but never before the oldest habit began. */
+    static int span(List<Habit> habits, int max) { int n = 1; for (Habit h : habits) n = Math.max(n, h.age()); return Math.min(max, n); }
     static int doneToday(List<Habit> habits) { int n = 0; for (Habit h : habits) if (h.doneToday()) n++; return n; }
     static String time(int minute) {
         int h = minute / 60, m = minute % 60;

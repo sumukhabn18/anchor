@@ -70,6 +70,23 @@ public final class HabitMathTest {
         check(HabitMath.weakDay(noThu, START, t, 1, 7, false) == DayOfWeek.THURSDAY, "weak Thursday");
         check(HabitMath.weakDay(steady, START, START.plusDays(10), 1, 7, false) == null, "too little history");
 
+        check(HabitMath.weakDay(weekly, START, START.plusDays(40), 1, 3, false) == null, "planned rest days are not weak days");
+
+        // Graph data must agree with the headline numbers.
+        LocalDate end = START.plusDays(30);
+        float[] line = HabitMath.momentumSeries(steady, START, end, 1, 7, false, 40);
+        check(line.length == 40 && line[8] == -1 && line[9] > 0, "series starts with the habit");
+        check(Math.round(line[39]) == m30 && line[39] == line[38], "pending today holds the line");
+        for (int i = 10; i < 39; i++) check(line[i] > line[i - 1], "steady habit climbs at " + i);
+        int[][] w = HabitMath.weekdays(noThu, START, t, 1, false);
+        check(w[0][3] == 0 && w[1][3] == 8 && w[0][0] == 8, "weekday tallies");
+        float[] mo = HabitMath.months(steady, START, LocalDate.of(2026, 2, 28), 1, 7, false, 3);
+        check(mo[0] == -1 && mo[1] == 100f, "months before start are empty, January is full");
+        check(Math.abs(mo[2] - 3 * 100f / 27) < 1e-3, "February counts its misses, not pending today: " + mo[2]);
+        float[] hrs = HabitMath.hours(Arrays.asList(0, 59, 60, 1439));
+        check(hrs[0] == 2 && hrs[1] == 1 && hrs[23] == 1, "hour buckets");
+        check(HabitMath.project(50, 10, true) == 75 && HabitMath.project(50, 10, false) == 25, "ten-day half-life");
+
         System.out.println("PASS: " + checks + " habit scoring assertions");
     }
 }
