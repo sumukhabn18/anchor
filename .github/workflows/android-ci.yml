@@ -62,6 +62,11 @@ jobs:
           mkdir -p build/habit-test
           javac -encoding UTF-8 -d build/habit-test app/src/main/java/com/anchor/focus/HabitMath.java tests/HabitMathTest.java
           java -cp build/habit-test com.anchor.focus.HabitMathTest
+      - name: Planner math tests
+        run: |
+          mkdir -p build/planner-test
+          javac -encoding UTF-8 -d build/planner-test app/src/main/java/com/anchor/focus/PlannerMath.java tests/PlannerMathTest.java
+          java -cp build/planner-test com.anchor.focus.PlannerMathTest
       - name: Build Android debug directly (NO wrapper-generation task)
         run: gradle assembleDebug --no-daemon --console=plain
       - uses: actions/upload-artifact@v4

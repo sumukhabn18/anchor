@@ -12,7 +12,8 @@ An offline-first Android app for getting things done: tasks, focus sessions, wak
 - **Alarms** — wake-up missions (maths, colour, memory, typing and more), custom sounds, timer and stopwatch.
 - **Notes & Vocabulary Lab** — multiline notes and vocabulary notebooks backed by an offline English dictionary (~770k Wiktionary entries + WordNet); optional online AI definitions through your own backend.
 - **Widgets** — tasks (with tickable subtask checklists), focus, alarm and timer widgets that update as you work.
-- **Habits** — build or quit habits anchored to a cue ("after I brush my teeth"), with never-miss-twice chains, decaying momentum, identity votes, best-time and weak-day insights, consistency heatmaps, a graphs page per habit (momentum, weekday, month, time of day), and three widgets.
+- **Planner** — a daily score, top three tasks, a week strip with a day agenda, goals with progress, and a year grid that lights up with every finished task and habit.
+- **Habits** — an animated scene that changes with the time of day and blooms as you check in. Build or quit habits anchored to a cue ("after I brush my teeth"), with never-miss-twice chains, decaying momentum, identity votes, best-time and weak-day insights, consistency heatmaps, a graphs page per habit (momentum, weekday, month, time of day), and three widgets.
 - **Fully free** — every theme, sound mix and feature is unlocked; there is no paid tier.
 
 Everything is stored on the device. No account is needed.

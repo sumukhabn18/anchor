@@ -68,6 +68,8 @@ public final class HabitDetailActivity extends Activity {
             tile.addView(text(t[0], 24, TEXT, true)); tile.addView(text(t[1], 12, MUTED, false));
             stats.addView(tile, new LinearLayout.LayoutParams(0, -2, 1)); }
         root.addView(stats); space(root, 18);
+        if (!h.cue.isEmpty()) { root.addView(text("After " + h.cue + ", " + h.name.toLowerCase(Locale.getDefault()) + ".", 16, TEXT, true)); space(root, 5); }
+        root.addView(text(h.votes() + (h.identity.isEmpty() ? (h.quit ? " clean days so far." : " check-ins so far.") : " votes for: I am " + h.identity + "."), 14, MUTED, false)); space(root, 18);
 
         String next = "Keep it up for 7 days to reach " + HabitMath.project(momentum, 7, true) + ".";
         if (!h.quit && h.perWeek == 7) next += " Stop for 7 days and it falls to " + HabitMath.project(momentum, 7, false) + ".";

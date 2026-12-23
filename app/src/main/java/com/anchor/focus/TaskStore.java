@@ -231,6 +231,12 @@ public final class TaskStore {
         for(int i=0;i<a.length();i++){JSONObject row=a.optJSONObject(i);if(row!=null&&day.equals(row.optString("day")))n++;}}
         catch(JSONException ignored){}return n;
     }
+    /** Completed tasks per ISO day, read once for whole-year views. */
+    public static java.util.Map<String,Integer> completionsByDay(Context c){
+        java.util.Map<String,Integer> out=new java.util.HashMap<>();try{JSONArray a=new JSONArray(prefs(c).getString(TASK_LOG,"[]"));
+        for(int i=0;i<a.length();i++){JSONObject row=a.optJSONObject(i);if(row!=null)out.merge(row.optString("day"),1,Integer::sum);}}
+        catch(JSONException ignored){}return out;
+    }
     public static List<String> history(Context c){
         List<String> items=new ArrayList<>();try{JSONArray a=new JSONArray(prefs(c).getString(TASK_LOG,"[]"));
         for(int i=a.length()-1;i>=Math.max(0,a.length()-80);i--){JSONObject row=a.optJSONObject(i);if(row!=null)items.add(row.optString("day")+" · "+row.optString("title"));}}
@@ -342,6 +348,8 @@ public final class TaskStore {
             result.put("blocked",blocked);
             result.put("wakeAlarms",WakeAlarmStore.backupArray(c));
             result.put("habits",new JSONArray(p.getString(HabitStore.KEY,"[]")));
+            result.put("goals",new JSONArray(p.getString(PlannerStore.GOALS,"[]")));
+            result.put("moods",new JSONObject(p.getString(PlannerStore.MOODS,"{}")));
             result.put("limits",new JSONObject(p.getString(LIMITS,"{}")));
             result.put("reelHistory",new JSONObject(p.getString(REELS+"_history","{}")));
             result.put("shortsHistory",new JSONObject(p.getString(SHORTS+"_history","{}")));
@@ -372,6 +380,8 @@ public final class TaskStore {
             if(!RealmDecorStore.validBackup(decorBackup))return false;
             JSONArray habits=root.optJSONArray("habits"); // older backups have none: keep current habits
             if(habits!=null){prefs(c).edit().putString(HabitStore.KEY,habits.toString()).apply();HabitWidget.refresh(c);}
+            JSONArray goals=root.optJSONArray("goals");if(goals!=null)prefs(c).edit().putString(PlannerStore.GOALS,goals.toString()).apply();
+            JSONObject moods=root.optJSONObject("moods");if(moods!=null)prefs(c).edit().putString(PlannerStore.MOODS,moods.toString()).apply();
             prefs(c).edit().putString(TASKS,tasks.toString()).putString(TASK_LOG,completed.toString())
                 .putString(FOCUS_LOG,focus.toString()).putString(TREES,trees.toString())
                 .putString(TREE_POSITIONS,root.optJSONArray("treePositions")==null?"[]":root.optJSONArray("treePositions").toString())

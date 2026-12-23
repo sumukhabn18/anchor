@@ -84,6 +84,7 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/habit_map_widget_info"/>
         </receiver>
         <activity android:name=".HabitDetailActivity" android:exported="false"/>
+        <activity android:name=".PlannerActivity" android:exported="false"/>
         <receiver android:name=".HabitMomentumWidget" android:exported="true" android:label="Anchor Momentum">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
